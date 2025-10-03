@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philippines Cultural History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(180deg, #121212 0%, #1a1a1a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #000;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1DB954;
+            margin-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 0;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            color: #fff;
+        }
+
+        .nav-item.active {
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 24px 32px;
+        }
+
+        .hero {
+            height: 400px;
+            background: linear-gradient(180deg, rgba(237, 51, 35, 0.6) 0%, rgba(18, 18, 18, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23ED3323" width="1200" height="400"/><path fill="%23FFC72C" d="M0 0h1200v200H0z"/><path fill="%230038A8" d="M0 0h1200v100H0z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: #b3b3b3;
+            margin-bottom: 24px;
+        }
+
+        .play-btn {
+            background: #1DB954;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-right: 16px;
+        }
+
+        .play-btn:hover {
+            background: #1ed760;
+            transform: scale(1.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .see-all {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b3b3b3;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .see-all:hover {
+            color: #fff;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: #181818;
+            border-radius: 8px;
+            padding: 16px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: #282828;
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #b3b3b3;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .footer {
+            margin-top: 64px;
+            padding: 32px 0;
+            border-top: 1px solid #282828;
+            text-align: center;
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .follow-btn {
+            border: 1px solid #727272;
+            background: transparent;
+            color: #fff;
+            padding: 8px 32px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .follow-btn:hover {
+            border-color: #fff;
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .hero-title {
+                font-size: 48px;
+            }
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">🇵🇭 Philippines</div>
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>🏠</span> Home
+            </a>
+            <a href="#" class="nav-item">
+                <span>🔍</span> Search
+            </a>
+            <a href="#" class="nav-item">
+                <span>📚</span> Your Library
+            </a>
+        </nav>
+        <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #282828;">
+            <div style="font-size: 11px; color: #727272;">Made by Maranda Brumley</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-label">Cultural Journey</div>
+                <h1 class="hero-title">Philippines</h1>
+                <p class="hero-subtitle">Discover the rich tapestry of Filipino history, traditions, and heritage</p>
+                <div class="btn-group">
+                    <button class="play-btn">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                    <button class="follow-btn">Explore</button>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Pre-Colonial Era</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">⚔️</div>
+                    <div class="card-title">Ancient Kingdoms</div>
+                    <div class="card-description">Barangays and early Filipino societies thrived with their own systems of governance</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🏺</div>
+                    <div class="card-title">Laguna Copperplate</div>
+                    <div class="card-description">The oldest known written document in the Philippines, dating back to 900 AD</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">🌾</div>
+                    <div class="card-title">Rice Terraces</div>
+                    <div class="card-description">The magnificent Banaue Rice Terraces, carved by hand over 2,000 years ago</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🎭</div>
+                    <div class="card-title">Indigenous Culture</div>
+                    <div class="card-description">Rich traditions of tribal communities that continue to this day</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Spanish Colonial Period</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">⛪</div>
+                    <div class="card-title">Christianity Arrives</div>
+                    <div class="card-description">The introduction of Catholicism shaped Filipino culture for centuries</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">📖</div>
+                    <div class="card-title">José Rizal</div>
+                    <div class="card-description">National hero whose writings sparked the revolution for independence</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">🏛️</div>
+                    <div class="card-title">Colonial Architecture</div>
+                    <div class="card-description">Spanish influence visible in churches and structures across the archipelago</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">🎨</div>
+                    <div class="card-title">Arts & Language</div>
+                    <div class="card-description">The blending of indigenous and Spanish elements in Filipino identity</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2 class="section-title">Modern Philippines</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">🎵</div>
+                    <div class="card-title">Music & Arts</div>
+                    <div class="card-description">From OPM to contemporary artists taking the world stage</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);">🍜</div>
+                    <div class="card-title">Filipino Cuisine</div>
+                    <div class="card-description">Adobo, sinigang, and lumpia - flavors that tell stories of history</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">🎉</div>
+                    <div class="card-title">Festivals</div>
+                    <div class="card-description">Vibrant celebrations like Sinulog, Ati-Atihan, and Pahiyas</div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">🌏</div>
+                    <div class="card-title">Global Diaspora</div>
+                    <div class="card-description">Filipino communities spreading culture and bayanihan worldwide</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>Explore the beauty and resilience of Filipino heritage</p>
+            <p style="margin-top: 8px; font-size: 12px;">Made by Maranda Brumley</p>
+        </div>
+    </div>
+</body>
+</html>
